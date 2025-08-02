@@ -1,0 +1,53 @@
+'use client'
+
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+
+export default function AuthError() {
+  const searchParams = useSearchParams()
+  const error = searchParams.get('error')
+
+  const getErrorMessage = (error: string | null) => {
+    switch (error) {
+      case 'Configuration':
+        return 'There is a problem with the server configuration.'
+      case 'AccessDenied':
+        return 'Access denied. You do not have permission to sign in.'
+      case 'Verification':
+        return 'The verification token has expired or has already been used.'
+      default:
+        return 'An error occurred during authentication.'
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-whatsapp-tertiary to-whatsapp-secondary flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
+        <div className="mb-6">
+          <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Authentication Error</h1>
+          <p className="text-gray-600">{getErrorMessage(error)}</p>
+        </div>
+
+        <div className="space-y-4">
+          <Link
+            href="/auth/signin"
+            className="w-full block bg-whatsapp-primary text-white rounded-xl py-3 px-4 hover:bg-whatsapp-secondary transition-colors"
+          >
+            Try Again
+          </Link>
+          <Link
+            href="/"
+            className="w-full block bg-gray-100 text-gray-700 rounded-xl py-3 px-4 hover:bg-gray-200 transition-colors"
+          >
+            Go Home
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
